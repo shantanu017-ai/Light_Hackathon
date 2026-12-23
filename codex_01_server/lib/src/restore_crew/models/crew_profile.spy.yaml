@@ -1,0 +1,9 @@
+class: CrewProfile
+fields:
+  email: String
+  fullName: String
+  bioRole: String
+  missionsJoined: int
+  tasksCompleted: int
+  totalImpact: int
+  joinedAt: DateTime

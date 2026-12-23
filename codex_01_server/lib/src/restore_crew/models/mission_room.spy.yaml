@@ -1,0 +1,14 @@
+class: MissionRoom
+table: mission_room
+fields:
+  joinCode: String
+  title: String
+  locationName: String
+  hostNickname: String
+  status: MissionStatus, default=waiting
+  createdAt: DateTime, default=now
+  endedAt: DateTime?
+indexes:
+  mission_room_join_code_idx:
+    fields: joinCode
+    unique: true

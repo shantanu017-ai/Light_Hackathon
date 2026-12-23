@@ -1,0 +1,6 @@
+class: MissionSummary
+fields:
+  room: MissionRoom
+  participantCount: int
+  completedTaskCount: int
+  totalTaskCount: int

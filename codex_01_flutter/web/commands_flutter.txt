@@ -1,0 +1,142 @@
+cd C:\light_hack01
+serverpod quickstart my_project
+
+
+
+
+cd C:\light_hack01\codex_01\codex_01_server
+dart run bin/main.dart --mode development
+
+
+
+
+cd C:\light_hack01\codex_01\codex_01_flutter
+flutter run -d chrome
+
+
+
+When you create a **new Serverpod project** (with `serverpod quickstart` or `serverpod create`), it defaults to **PostgreSQL**. Because you are on Windows and embedded PostgreSQL fails with the timezone error, you need to change it to **SQLite** every time.
+
+Here is the exact checklist for every new project.
+
+---
+
+### 1. Database configuration — change in **4 files**
+
+Go to:
+```
+<new_project>\<new_project>_server\config\
+```
+
+Open these 4 files:
+- `development.yaml`
+- `production.yaml`
+- `staging.yaml`
+- `test.yaml`
+
+In **each** file, find the `database:` block and **replace it entirely** with:
+
+```yaml
+database:
+  filePath: <project_name>.sqlite
+```
+
+*(Example: `filePath: my_project.sqlite`)*
+
+**Rules:**
+- Delete `host`, `port`, `name`, `user`, `dataPath` — do not keep them.
+- All 4 files must be the same (SQLite), otherwise `serverpod generate` fails with "Inconsistent database dialects".
+- `passwords.yaml` does not need to be changed for SQLite.
+
+---
+
+### 2. `pubspec.yaml` — add SQLite system hook (to avoid GitHub download timeout)
+
+You need to add the `hooks` block in **TWO** places to be safe:
+
+#### A) Root workspace `pubspec.yaml`
+Path:
+```
+<new_project>\pubspec.yaml
+```
+
+It originally looks like:
+```yaml
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - my_project_client
+  - my_project_server
+  - my_project_flutter
+```
+
+Add at the bottom:
+```yaml
+hooks:
+  user_defines:
+    sqlite3:
+      source: system
+      name:
+        windows: winsqlite3
+```
+
+#### B) Server `pubspec.yaml`
+Path:
+```
+<new_project>\<new_project>_server\pubspec.yaml
+```
+
+Add the same block at the bottom:
+```yaml
+hooks:
+  user_defines:
+    sqlite3:
+      source: system
+      name:
+        windows: winsqlite3
+```
+
+---
+
+### 3. Then run these commands (in order)
+
+```cmd
+cd <new_project>\<new_project>_server
+serverpod generate
+serverpod create-migration --force
+dart run bin/main.dart --apply-migrations
+```
+
+Wait for:
+```
+Latest database migration already applied.
+WebServer: Webserver listening on http://localhost:8082
+```
+
+---
+
+### 4. Start the Flutter app in a second terminal
+
+```cmd
+cd <new_project>\<new_project>_flutter
+flutter run -d chrome
+```
+
+---
+
+### Quick summary table
+
+| What | Where | Change to |
+|---|---|---|
+| Database | `config\development.yaml` | `database:\n  filePath: project.sqlite` |
+| Database | `config\production.yaml` | same |
+| Database | `config\staging.yaml` | same |
+| Database | `config\test.yaml` | same |
+| sqlite3 hook | root `pubspec.yaml` | add `hooks: user_defines: sqlite3: source: system` |
+| sqlite3 hook | `<project>_server\pubspec.yaml` | same |
+
+Once you do these 6 file edits, every new project will run on Windows without the PostgreSQL timezone error and without the GitHub sqlite3 download timeout.

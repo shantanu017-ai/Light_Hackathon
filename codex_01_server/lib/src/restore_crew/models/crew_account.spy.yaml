@@ -1,0 +1,17 @@
+class: CrewAccount
+table: crew_account
+fields:
+  authUserId: UuidValue
+  email: String
+  fullName: String
+  bioRole: String
+  passwordSalt: String
+  passwordHash: String
+  createdAt: DateTime, default=now
+indexes:
+  crew_account_email_idx:
+    fields: email
+    unique: true
+  crew_account_auth_user_idx:
+    fields: authUserId
+    unique: true

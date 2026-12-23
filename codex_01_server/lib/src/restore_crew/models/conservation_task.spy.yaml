@@ -1,0 +1,19 @@
+class: ConservationTask
+table: conservation_task
+fields:
+  roomId: int, relation(parent=mission_room, onDelete=Cascade)
+  zoneName: String
+  title: String
+  description: String
+  category: TaskCategory
+  targetCount: int
+  completedCount: int, default=0
+  unit: String
+  status: TaskStatus, default=open
+  claimedByNickname: String?
+  completedByNickname: String?
+  completionNote: String?
+  updatedAt: DateTime, default=now
+indexes:
+  conservation_task_room_idx:
+    fields: roomId

@@ -1,0 +1,13 @@
+class: Participant
+table: participant
+fields:
+  roomId: int, relation(parent=mission_room, onDelete=Cascade)
+  nickname: String
+  isHost: bool, default=false
+  tasksCompleted: int, default=0
+  totalImpact: int, default=0
+  joinedAt: DateTime, default=now
+indexes:
+  participant_room_nickname_idx:
+    fields: roomId, nickname
+    unique: true

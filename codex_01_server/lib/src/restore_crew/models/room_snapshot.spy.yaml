@@ -1,0 +1,7 @@
+class: RoomSnapshot
+fields:
+  room: MissionRoom
+  participants: List<Participant>
+  tasks: List<ConservationTask>
+  lastActivity: String?
+  recentEvents: List<String>?

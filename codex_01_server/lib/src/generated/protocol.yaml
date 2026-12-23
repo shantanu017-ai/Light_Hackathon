@@ -1,0 +1,37 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+greeting:
+  - hello:
+account:
+  - ping:
+  - register:
+  - login:
+  - getMyProfile:
+  - updateProfile:
+room:
+  - listActiveMissions:
+  - createRoom:
+  - joinRoom:
+  - getRoomSnapshot:
+  - startMission:
+  - endMission:
+  - watchRoom:
+task:
+  - addTask:
+  - deleteTask:
+  - claimTask:
+  - releaseTask:
+  - completeTask:

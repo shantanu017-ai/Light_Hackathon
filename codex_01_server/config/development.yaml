@@ -1,0 +1,36 @@
+# Configuration for the main API server.
+apiServer:
+  port: 8080
+  publicHost: 10.40.89.1
+  publicPort: 8080
+  publicScheme: http
+
+# Configuration for the Insights server.
+insightsServer:
+  port: 8081
+  publicHost: 10.40.89.1
+  publicPort: 8081
+  publicScheme: http
+
+# Configuration for the web server.
+webServer:
+  port: 8082
+  publicHost: 10.40.89.1
+  publicPort: 8082
+  publicScheme: http
+
+# Database setup (SQLite)
+database:
+  filePath: codex_01.sqlite
+
+redis:
+  enabled: false
+  host: localhost
+  port: 8091
+
+maxRequestSize: 524288
+
+sessionLogs:
+  persistentEnabled: false
+  consoleEnabled: true
+  consoleLogFormat: text

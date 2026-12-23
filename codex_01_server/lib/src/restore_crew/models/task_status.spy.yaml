@@ -1,0 +1,5 @@
+enum: TaskStatus
+values:
+  - open
+  - claimed
+  - completed

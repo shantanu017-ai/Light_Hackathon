@@ -1,0 +1,6 @@
+enum: TaskCategory
+values:
+  - waterSaplings
+  - clearPlastic
+  - removeInvasive
+  - mapNative
